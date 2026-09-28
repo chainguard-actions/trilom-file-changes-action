@@ -1,6 +1,11 @@
 {
   "owner": "trilom",
   "repo": "file-changes-action",
-  "version": "",
-  "url": "https://github.com/trilom/file-changes-action"
+  "version": "v1.2.4",
+  "commit_sha": "a6ca26c14274c33b15e6499323aac178af06ad4b",
+  "url": "https://github.com/trilom/file-changes-action",
+  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2"
 }

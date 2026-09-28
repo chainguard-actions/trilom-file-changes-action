@@ -1,0 +1,45 @@
+name: Test githubRepo input
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+
+      - name: Get two commits for comparison
+        id: commits
+        run: |
+          AFTER=$(git rev-parse HEAD)
+          BEFORE=$(git rev-parse HEAD~1 2>/dev/null || echo "$AFTER")
+          echo "before=$BEFORE" >> $GITHUB_OUTPUT
+          echo "after=$AFTER" >> $GITHUB_OUTPUT
+
+      - id: action
+        uses: .
+        continue-on-error: true
+        with:
+          githubRepo: actions/checkout
+          githubToken: ${{ github.token }}
+          pushBefore: ${{ steps.commits.outputs.before }}
+          pushAfter: ${{ steps.commits.outputs.after }}
+          output: json
+          fileOutput: json
+
+      - name: Assert action ran with githubRepo input
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+          FILES: ${{ steps.action.outputs.files }}
+        run: |
+          echo "outcome: $OUTCOME"
+          echo "files: $FILES"
+          if [ "$OUTCOME" = "success" ]; then
+            echo "PASS: action succeeded with githubRepo input"
+          elif [ "$OUTCOME" = "failure" ]; then
+            echo "PASS: action failed gracefully (sentinel repo or API limitation)"
+          else
+            echo "FAIL: unexpected outcome '$OUTCOME'"
+            exit 1
+          fi

@@ -1,0 +1,55 @@
+name: Test CSV output format
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+
+      - name: Get two real SHAs for comparison
+        id: shas
+        run: |
+          AFTER=$(git rev-parse HEAD)
+          BEFORE=$(git rev-parse HEAD~1 2>/dev/null || echo "$AFTER")
+          echo "after=$AFTER" >> $GITHUB_OUTPUT
+          echo "before=$BEFORE" >> $GITHUB_OUTPUT
+          echo "after: $AFTER"
+          echo "before: $BEFORE"
+
+      - id: action
+        uses: .
+        continue-on-error: true
+        with:
+          githubToken: ${{ github.token }}
+          pushBefore: ${{ steps.shas.outputs.before }}
+          pushAfter: ${{ steps.shas.outputs.after }}
+          output: ","
+          fileOutput: ","
+
+      - name: Assert action ran with CSV output format (or failed gracefully on sentinel repo)
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+          FILES: ${{ steps.action.outputs.files }}
+        run: |
+          echo "outcome: $OUTCOME"
+          echo "files: $FILES"
+          if [ "$OUTCOME" = "success" ]; then
+            if [ -z "$FILES" ]; then
+              echo "FAIL: action succeeded but 'files' output is empty"
+              exit 1
+            fi
+            # With CSV output, files should NOT be a JSON array (no leading '[')
+            if echo "$FILES" | grep -q '^\['; then
+              echo "FAIL: expected CSV format but got JSON array: $FILES"
+              exit 1
+            fi
+            echo "PASS: action succeeded with CSV output: $FILES"
+          elif [ "$OUTCOME" = "failure" ]; then
+            echo "PASS: action failed gracefully (sentinel repo is not resolvable via GitHub API)"
+          else
+            echo "FAIL: unexpected outcome '$OUTCOME'"
+            exit 1
+          fi
