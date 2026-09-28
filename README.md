@@ -9,6 +9,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | Version | Tag | Upstream commit |
 |---------|-----|-----------------|
 | v1.1.1 | [`v1.1.1`](https://github.com/chainguard-actions/trilom-file-changes-action/tree/v1.1.1) | — |
+| v1.2.4 | [`v1.2.4`](https://github.com/chainguard-actions/trilom-file-changes-action/tree/v1.2.4) | [`a6ca26c`](https://github.com/trilom/file-changes-action/commit/a6ca26c14274c33b15e6499323aac178af06ad4b) |
 
 ## Privacy
 
