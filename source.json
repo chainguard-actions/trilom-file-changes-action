@@ -4,8 +4,13 @@
   "version": "v1.2.4",
   "commit_sha": "a6ca26c14274c33b15e6499323aac178af06ad4b",
   "url": "https://github.com/trilom/file-changes-action",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2"
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/trilom/file-changes-action/v1.2.4/sha256-d68614f538c86af5978267964711b0d8240c46ff39733c221146bfabc49693b3.tar.gz",
+    "sha256": "d68614f538c86af5978267964711b0d8240c46ff39733c221146bfabc49693b3",
+    "size_bytes": 60168
+  }
 }
